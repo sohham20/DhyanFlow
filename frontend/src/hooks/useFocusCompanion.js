@@ -10,7 +10,7 @@ import {
 
 /**
  * Owns Focus Companion state (tasks, quick notes, daily focus goal, panel state)
- * and persists changes cleanly via focusStorage.
+ * and persists changes through the isolated focusStorage layer.
  */
 export function useFocusCompanion() {
   const [state, setState] = useState(() => loadFocusCompanionState())

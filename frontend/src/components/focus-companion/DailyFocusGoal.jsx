@@ -120,8 +120,8 @@ export function DailyFocusGoal({
       )}
 
       <p className="text-[0.6875rem] leading-relaxed font-light text-white/38">
-        Session tracking will auto-update here once completed Pomodoro sessions
-        are wired to the timer.
+        Auto-updates from completed Focus sessions only. Breaks and paused time
+        are excluded.
       </p>
     </section>
   )
