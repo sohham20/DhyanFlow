@@ -34,3 +34,64 @@ export function formatTime(totalSeconds) {
 
   return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
 }
+
+/**
+ * Pure transition calculator for Pomodoro completion & automation rules.
+ * Never skips a Focus session — skips breaks when `autoSkipBreaks` is ON
+ * OR when the scheduled break has a zero-minute duration (`0` seconds).
+ */
+export function getNextTimerTransition({
+  finishedMode,
+  completedFocusCount,
+  sessionsBeforeLongBreak = 4,
+  autoSkipBreaks = false,
+  autoStartNext = false,
+  shortBreakSeconds = TIMER_MODES.shortBreak.durationSeconds,
+  longBreakSeconds = TIMER_MODES.longBreak.durationSeconds,
+}) {
+  const interval = Math.max(1, Math.round(sessionsBeforeLongBreak))
+
+  if (finishedMode === 'focus') {
+    const nextCount = completedFocusCount + 1
+
+    if (autoSkipBreaks) {
+      return {
+        nextMode: 'focus',
+        nextCompletedFocusCount: 0,
+        shouldAutoStart: Boolean(autoStartNext),
+        shouldAdvanceToIdle: !autoStartNext,
+      }
+    }
+
+    const isLongBreak = nextCount >= interval
+    const candidateMode = isLongBreak ? 'longBreak' : 'shortBreak'
+    const candidateDuration = isLongBreak ? longBreakSeconds : shortBreakSeconds
+    const nextCompletedFocusCount = isLongBreak ? 0 : nextCount
+
+    // A zero-minute break has no duration, so always skip directly to Focus
+    // while preserving the Focus cycle counter for any non-zero Long Break.
+    if (candidateDuration <= 0) {
+      return {
+        nextMode: 'focus',
+        nextCompletedFocusCount,
+        shouldAutoStart: Boolean(autoStartNext),
+        shouldAdvanceToIdle: !autoStartNext,
+      }
+    }
+
+    return {
+      nextMode: candidateMode,
+      nextCompletedFocusCount,
+      shouldAutoStart: Boolean(autoStartNext),
+      shouldAdvanceToIdle: false,
+    }
+  }
+
+  // Break finished — always move back to Focus.
+  return {
+    nextMode: 'focus',
+    nextCompletedFocusCount: completedFocusCount,
+    shouldAutoStart: Boolean(autoStartNext),
+    shouldAdvanceToIdle: Boolean(autoSkipBreaks && !autoStartNext),
+  }
+}

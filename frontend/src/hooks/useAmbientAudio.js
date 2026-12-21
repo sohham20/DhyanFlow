@@ -13,7 +13,11 @@ export function useAmbientAudio(
   initialVolume = DEFAULT_AUDIO_VOLUME,
   options = {}
 ) {
-  const { overlaySrc = null, overlayMix = DEFAULT_OVERLAY_MIX } = options
+  const {
+    overlaySrc = null,
+    overlayMix = DEFAULT_OVERLAY_MIX,
+    initialOverlayEnabled = true,
+  } = options
 
   const audioRef = useRef(null)
   const overlayRef = useRef(null)
@@ -21,7 +25,9 @@ export function useAmbientAudio(
   const [volume, setVolumeState] = useState(() =>
     Math.min(1, Math.max(0, initialVolume))
   )
-  const [isOverlayEnabled, setIsOverlayEnabled] = useState(true)
+  const [isOverlayEnabled, setIsOverlayEnabled] = useState(
+    Boolean(initialOverlayEnabled)
+  )
 
   const volumeRef = useRef(volume)
   const overlayEnabledRef = useRef(isOverlayEnabled)
@@ -188,27 +194,32 @@ export function useAmbientAudio(
     }
   }, [hasAudio, isPlaying, pause, play])
 
-  const toggleOverlay = useCallback(() => {
-    if (!hasOverlay) return
+  const setOverlayEnabled = useCallback(
+    (nextValue) => {
+      const next = Boolean(nextValue)
+      overlayEnabledRef.current = next
+      setIsOverlayEnabled(next)
 
-    const next = !overlayEnabledRef.current
-    overlayEnabledRef.current = next
-    setIsOverlayEnabled(next)
-
-    const overlay = overlayRef.current
-    if (overlay) {
-      overlay.muted = volumeRef.current === 0 || !next
-      overlay.volume = Math.min(
-        1,
-        Math.max(0, volumeRef.current * overlayMixRef.current)
-      )
-      if (next && isPlaying) {
-        overlay.play().catch(() => {})
-      } else if (!next) {
-        overlay.pause()
+      const overlay = overlayRef.current
+      if (overlay) {
+        overlay.muted = volumeRef.current === 0 || !next
+        overlay.volume = Math.min(
+          1,
+          Math.max(0, volumeRef.current * overlayMixRef.current)
+        )
+        if (next && isPlaying) {
+          overlay.play().catch(() => {})
+        } else if (!next) {
+          overlay.pause()
+        }
       }
-    }
-  }, [hasOverlay, isPlaying])
+    },
+    [isPlaying]
+  )
+
+  const toggleOverlay = useCallback(() => {
+    setOverlayEnabled(!overlayEnabledRef.current)
+  }, [setOverlayEnabled])
 
   const setVolume = useCallback((nextVolume) => {
     const numeric = Number(nextVolume)
@@ -223,8 +234,10 @@ export function useAmbientAudio(
     isOverlayEnabled,
     volume,
     error,
+    play,
     toggle,
     toggleOverlay,
+    setOverlayEnabled,
     setVolume,
     pause,
     stop,

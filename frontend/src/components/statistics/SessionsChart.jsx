@@ -142,7 +142,7 @@ export function SessionsChart({ sessionsOverTime }) {
         >
           <svg
             viewBox={`0 0 ${chartWidth} ${chartHeight}`}
-            className="h-auto w-full overflow-visible"
+            className="h-auto max-h-[320px] w-full overflow-visible"
             role="img"
             aria-label={`Completed sessions (${currentOption.label}). ${series
               .map((s) => `${s.label}: ${s.sessionCount}`)

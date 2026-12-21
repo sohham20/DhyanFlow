@@ -68,7 +68,7 @@ export function StatisticsPage({
         className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_18%_68%,rgba(167,243,208,0.045)_0%,transparent_55%)]"
       />
 
-      <div className="relative mx-auto flex min-h-full w-full max-w-5xl flex-col gap-16 px-5 pt-5 pb-16 sm:px-8 sm:pt-7 sm:gap-20 md:pl-24 lg:px-12">
+      <div className="relative mx-auto flex min-h-full w-full md:w-[88%] max-w-[1680px] flex-col gap-16 px-5 pt-5 pb-16 sm:px-8 sm:pt-7 sm:gap-20 md:px-12 xl:px-10">
         {/* Top bar — right-offset aware on mobile so Focus Orb at top-left never overlaps */}
         <header className="flex flex-wrap items-center justify-between gap-3 pl-14 md:pl-0">
           <button
@@ -106,7 +106,7 @@ export function StatisticsPage({
         {/* A. Statistics Hero */}
         <section
           aria-label="Daily focus hero"
-          className="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-8"
+          className="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-8 xl:gap-12"
         >
           <div className="flex flex-col items-start gap-5">
             <span className="inline-flex items-center gap-2 text-[0.65rem] font-normal tracking-[0.28em] uppercase text-emerald-200/74">

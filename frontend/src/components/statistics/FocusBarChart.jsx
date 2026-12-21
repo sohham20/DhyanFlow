@@ -84,7 +84,7 @@ export function FocusBarChart({
         >
           <svg
             viewBox={`0 0 ${chartWidth} ${chartHeight}`}
-            className="h-auto w-full overflow-visible"
+            className="h-auto max-h-[300px] w-full overflow-visible"
             role="img"
             aria-label={`${title}. ${data
               .map((d) => `${d.label}: ${formatDuration(d.totalSeconds)}`)

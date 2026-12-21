@@ -66,7 +66,7 @@ export function MonthlyHeatmap({ sessions, monthlyWeeklySeries, monthFocusSecond
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-start">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] xl:gap-10 lg:items-start">
         {/* Calendar heatmap grid */}
         <div className="flex flex-col gap-3 rounded-3xl border border-white/[0.08] bg-[linear-gradient(155deg,rgba(244,241,234,0.032)_0%,rgba(255,255,255,0.012)_100%)] p-5 sm:p-6">
           {/* Weekday labels */}
@@ -88,7 +88,13 @@ export function MonthlyHeatmap({ sessions, monthlyWeeklySeries, monthFocusSecond
           >
             {calendar.cells.map((cell) => {
               if (cell.type === 'empty') {
-                return <div key={cell.key} aria-hidden="true" className="aspect-square" />
+                return (
+                  <div
+                    key={cell.key}
+                    aria-hidden="true"
+                    className="h-11 sm:h-12 lg:h-14"
+                  />
+                )
               }
 
               const isSelected = activeKey === cell.key
@@ -109,7 +115,7 @@ export function MonthlyHeatmap({ sessions, monthlyWeeklySeries, monthFocusSecond
                     setPinnedKey((prev) => (prev === cell.key ? null : cell.key))
                   }
                   aria-label={`${cell.label}: ${formatDuration(cell.totalSeconds)}, ${cell.sessionCount} ${cell.sessionCount === 1 ? 'session' : 'sessions'}`}
-                  className={`relative flex aspect-square items-center justify-center rounded-xl border text-[0.72rem] tabular-nums transition-all duration-200 cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-emerald-200/80 motion-reduce:transition-none ${baseTone} ${
+                  className={`relative flex h-11 sm:h-12 lg:h-14 items-center justify-center rounded-xl border text-[0.72rem] tabular-nums transition-all duration-200 cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-emerald-200/80 motion-reduce:transition-none ${baseTone} ${
                     cell.isToday
                       ? 'ring-1 ring-[#f4f1ea]/55 ring-offset-1 ring-offset-[#0a1214]'
                       : ''
